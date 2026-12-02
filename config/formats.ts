@@ -157,9 +157,13 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] Buildmons OU",
-		gameType: "triples",
+		gameType: "doubles",
 		mod: 'gen9buildmons',
-		ruleset: ['Standard NatDex', 'Data Mod', 'Sleep Moves Clause', 'Item Clause = 1', 'Ability Clause = 1', 'Buildmons Perks', 'Adjust Level = 100'],
+		ruleset: [
+			'Picked Team Size = 4', 'Max Team Size = 5',
+			'Standard NatDex', 'Data Mod', 
+			'Item Clause = 1', 'Ability Clause = 1', 'Buildmons Perks', 'Adjust Level = 100'
+		],
 		validateSet(set, teamHas) {
 			const dex = this.dex;
 			let species = dex.species.get(set.species);

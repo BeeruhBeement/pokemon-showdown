@@ -1,6 +1,48 @@
 import { Battle } from '../../../sim';
 
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
+	// poliwrath
+	// skill
+	poliwrathskill: {
+		flags: {},
+		name: "Poliwrath Skill",
+		shortDesc: "Placeholder.",
+	},
+	// tree 1
+	dishout: {
+		onDamage(damage, target, source, effect) {
+			if (this.randomChance(1, 10)) {
+				this.damage(target.lastDamage / 2, this.sample(target.foes()), target);
+			}
+		},
+		flags: {},
+		name: "Dish Out",
+		shortDesc: "10% chance to reflect 50% of any damage taken on random foe.",
+		rating: 1,
+	},
+	// tree 2
+	colddelivery: {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (move !== source.lastMove) {
+				if (this.randomChance(4, 10)) {
+					target.trySetStatus('frz', source);
+				}
+			}
+		},
+		flags: {},
+		name: "Cold Delivery",
+		shortDesc: "Switching moves grants 40% chance for that move to freeze.",
+		rating: 2,
+	},
+	// tree 3
+	/*oscarmikegolf: {
+		flags: {},
+		name: "Oscar Mike Golf",
+		desc: "Every time you use a Special move your Physical moves gain 5% more Base Power. Every time you use a Physical move your Special moves gain 5% more Base Power. Stacks are consumed when you switch move category.",
+		shortDesc: "Special moves boost Physical and vice versa by 5%.",
+		rating: 1,
+	},*/
+
 	// furret
 	// skill
 	stuffedguardian: {
@@ -338,6 +380,187 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Gain 10% shield when activating Skill.",
 		rating: 1,
 	},
+
+	// medicham
+	// skill
+	flowstate: {
+		onAfterTerastallization(pokemon) {
+			pokemon.addVolatile('flowstate');
+		},
+		condition: {
+			duration: 1,
+			noCopy: true,
+			onStart(pokemon) {
+				this.add('-start', pokemon, 'Flow State', '[silent]');
+			},
+			onEnd(pokemon) {
+				this.add('-end', pokemon, 'Flow State', '[silent]');
+			},
+			onSourceDamagingHit(damage, target, source, move) {
+				if (move.type === 'Fighting') {
+					this.field.setTerrain('fightingterrain');
+				} else if (move.type === 'Psychic') {
+					this.field.setTerrain('psychicterrain');
+				}
+			},
+		},
+		flags: {},
+		name: "Flow State",
+		desc: "Can only be activated once per battle. On Activation Fighting-type attacks set up Fighting Terrain after hitting a foe and Psychic-type attacks set up Psychic Terrain after hitting a foe. This effect lasts for 1 turns.",
+		shortDesc: "On activation for the turn Fighting and Psychic moves set up their respective terrains.",
+	},
+	// tree 1
+	attuned: {
+		onUpdate(pokemon) {
+			this.add('-start', pokemon, `Attuned: ${pokemon.hpType}`, '[silent]');
+		},
+		onModifyDamage(damage, source, target, move) {
+			if (move.type === source.hpType) {
+				this.debug('Attuned boost');
+				let mult = source.hasType(move.type) ? 1.3 : 1.15
+				return this.chainModify(mult);
+			}
+		},
+		flags: {},
+		name: "Attuned",
+		desc: "Moves that share a type with your Hidden Power type gain a 30% boost. If the move is STAB it only gains a 15% boost. Attuned type announced on entry.",
+		shortDesc: "Deal more damage with your Hidden Power type.",
+		rating: 1,
+	},
+	chakrapoints: {
+		onStart(pokemon) {
+			this.effectState.chakraStacks = 0;
+		},
+		onUpdate(pokemon) {
+			if (this.effectState.chakraStacks > 10) this.effectState.chakraStacks = 10;
+			pokemon.m.consumedChakra = false;
+		},
+		onModifyMovePriority: -2,
+		onModifyMove(move) {
+			if (move.flags.punch) {
+				if (move.secondaries) {
+					this.debug('doubling secondary chance');
+					for (const secondary of move.secondaries) {
+						if (secondary.chance) secondary.chance += 10 * this.effectState.chakraStacks;
+					}
+				}
+				if (move.self?.chance) move.self.chance *= 2;
+			}
+		},
+		onSourceDamagingHit(damage, target, source, move) {
+			if (move.flags.punch || move.id === 'meditate') {
+				this.add('-end', source, `Chakra: ${this.effectState.chakraStacks}`, '[silent]');
+				if (move.id === 'meditate')
+					this.effectState.chakraStacks += 10;
+				else
+				{
+					this.effectState.chakraStacks++;
+					this.effectState.usedPunch = true;
+				}
+				this.add('-start', source, `Chakra: ${this.effectState.chakraStacks}`, '[silent]');
+			}
+			else
+				this.effectState.usedPunch = false;
+		},
+		onAnyAfterSetStatus(status, target, source, effect) {
+			if (source !== this.effectState.target || target === source || effect.effectType !== 'Move' || !this.effectState.usedPunch) return;
+			source.m.consumedChakra = true;
+			this.add('-end', source, `Chakra: ${this.effectState.chakraStacks}`, '[silent]');
+			this.effectState.chakraStacks = 0;
+		},
+		flags: {},
+		name: "Chakra Points",
+		desc: "Using punching moves grants stacks of Chakra. For each stack of Chakra your punching moves gain an additional 10% chance to inflict their secondary effect. Once the status is inflicted, the stacks are consumed. The move Meditate grants 10 Chakra stacks on use. Max 10 stacks.",
+		shortDesc: "Using punching moves grants stacks, increasing status chance until next status.",
+		rating: 1,
+	},
+    chiatsu: {
+        onAnyDamage(damage, target, source, effect) {
+            if (
+                ['brn', 'par', 'frz'].includes(effect?.id) &&
+                target.statusState.source === this.effectState.target
+            ) {
+                return damage * 1.5;
+            }
+        },
+        flags: {},
+        name: "Chi-Atsu",
+        shortDesc: "Burn, Paralysis and Freeze damage is increased by 1.5x if this Pokemon is the source.",
+        rating: 1,
+    },
+    seventhsense: {
+		flags: {},
+		name: "Seventh Sense",
+		shortDesc: "Placeholder.",
+		rating: 1,
+    },
+    firewindandsun: {
+		flags: {},
+		name: "Fire, Wind and Sun",
+		shortDesc: "Placeholder.",
+		rating: 1,
+    },
+    awakening: {
+		flags: {},
+		name: "Awakening",
+		shortDesc: "Placeholder.",
+		rating: 1,
+    },
+	// tree 2
+	combobreaker: {
+		onModifyDamage(damage, source, target, move) {
+			if (move !== source.lastMove) {
+				return this.chainModify(115, 100);
+			}
+		},
+		flags: {},
+		name: "Combo Breaker",
+		shortDesc: "Switching moves grants a 15% damage boost.",
+		rating: 1,
+	},
+	legup: {
+		onModifyMovePriority: 1,
+		onModifyMove(move) {
+			if (move.name.includes('Kick')) move.flags.punch = 1;
+		},
+		flags: {},
+		name: "Leg Up",
+		shortDesc: '"Kick" moves have the punch flag added.',
+		rating: 1,
+	},
+	hundredblows: {
+		onStart(target) {
+			this.effectState.hundredBlows = 0;
+		},
+		onSourceDamagingHit(damage, target, source, move) {
+			if (move.flags.punch) {
+				this.add('-end', source, `Hundred Blows: ${this.effectState.hundredBlows}`, '[silent]');
+				this.effectState.hundredBlows++;
+				this.add('-start', source, `Chakra: ${this.effectState.hundredBlows}`, '[silent]');
+			}
+		},
+		onModifyAtk(relayVar, source, target, move) {
+			return this.chainModify(1 + 0.01 * this.effectState.hundredBlows)
+		},
+		flags: {},
+		name: "Hundred Blows",
+		desc: "Every punching move used grants stacks, up to a maximum of 99, and for each stack you gain 1% more attack.",
+		shortDesc: "Every punching move grants stacks that boost attack.",
+		rating: 1,
+	},
+    acupunchture: {
+		flags: {},
+		name: "Acu-Punch-Ture",
+		shortDesc: "Placeholder.",
+		rating: 1,
+    },
+	// tree 3
+    channeling: {
+		flags: {},
+		name: "Channeling",
+		shortDesc: "Placeholder.",
+		rating: 1,
+    },
 
 	// crustle
 	// skill
@@ -826,8 +1049,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: {},
 		name: "Rapture",
-		desc: "Can be activated while your HP is greater than or equals to 60. On activation lose 1/2 of your current HP and grant your allies Haste.",
-		shortDesc: "On activation lose 1/2 HP to grant allies Haste.",
+		desc: "On activation lose 1/2 of your current HP and grant your allies Haste. Can be activated while your HP is greater than or equals to 60.",
+		shortDesc: "On activation lose of your current 1/2 HP to grant allies Haste.",
 	},
 	// tree 1
 	evasion: {

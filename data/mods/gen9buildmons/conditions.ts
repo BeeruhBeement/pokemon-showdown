@@ -621,7 +621,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 	},
 	suppression: {
 		name: 'suppression',
-		duration: 3,
+		duration: 2,
 		onStart(target, source, sourceEffect) {
 			if (target.getAbility().flags['cantsuppress'] || target.hasItem('abilityshield')) {
 				this.add('-immune', target);

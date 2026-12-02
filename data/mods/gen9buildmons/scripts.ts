@@ -255,7 +255,7 @@ export const Scripts: ModdedBattleScriptsData = {
 					if (!suppressMessages) this.battle.add('-resisted', target);
 
 					for (let i = 0; i > typeMod; i--) {
-						baseDamage = tr(baseDamage / 1.25);
+						baseDamage = tr(baseDamage / 1.4);
 					}
 				}
 			}

@@ -76,6 +76,23 @@ export const Learnsets: { [k: string]: ModdedLearnsetData; } = {
       wetslap: ["9M"],
     },
   },
+  medicham: {
+    learnset: {
+      firepunch: ["9M"],
+      icepunch: ["9M"],
+      thunderpunch: ["9M"],
+      drainpunch: ["9M"],
+      focuspunch: ["9M"],
+      highjumpkick: ["9M"],
+      jumpkick: ["9M"],
+      axekick: ["9M"],
+      machpunch: ["9M"],
+      bulletpunch: ["9M"],
+      poisonjab: ["9M"],
+      zenheadbutt: ["9M"],
+      meditate: ["9M"],
+    },
+  },
   crustle: {
     learnset: {
       bodypress: ["9M"],

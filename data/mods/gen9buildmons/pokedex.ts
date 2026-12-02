@@ -4,12 +4,12 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	poliwrath: {
 		inherit: true,
 		color: "Enforcer",
-		eggGroups: ["1", "2", "3"],
+		eggGroups: ["Punchbot", "Cold Justice", "3"],
 		abilities: {
-			skill: "Wild Hunt",
-			tree00: "Phys Res", tree01: "Spread DMG", tree02: "Big Maws", tree03: "Glitter Bomb", tree04: "Entombing Jaws",// tree05: "Sonic Shock",
-			tree10: "Swap PTR", tree11: "Vigor", tree12: "While They're Down", tree13: "Gilded Shackles", tree14: "Rocksplosion",// tree15: "Air Support",
-			tree20: "Pack-a-Punch", tree21: "Lick Wounds", tree22: "Bear Arms", tree23: "Shielded Favor",/* tree24: "Sound Boost", tree25: "Straight Up Evil"*/
+			skill: "Poliwrath Placeholder",
+			tree00: "Dish Out",// tree01: "Spread DMG", tree02: "Big Maws", tree03: "Glitter Bomb", tree04: "Entombing Jaws",// tree05: "Sonic Shock",
+			tree10: "Cold Delivery",// tree11: "Vigor", tree12: "While They're Down", tree13: "Gilded Shackles", tree14: "Rocksplosion",// tree15: "Air Support",
+			//tree20: "Pack-a-Punch", tree21: "Lick Wounds", tree22: "Bear Arms", tree23: "Shielded Favor",/* tree24: "Sound Boost", tree25: "Straight Up Evil"*/
 		},
 		weightkg: 5,
 	},
@@ -49,6 +49,31 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 			tree20: "Pack-a-Punch", tree21: "Lick Wounds", tree22: "Bear Arms", tree23: "Shielded Favor",/* tree24: "Sound Boost", tree25: "Straight Up Evil"*/
 		},
 		weightkg: 6,
+	},
+	octillery: {
+		inherit: true,
+		color: "Communist (Placeholder)",
+		eggGroups: ["1", "2", "3"],
+		abilities: {
+			skill: "Placeholder",
+			//tree00: "And Ever", tree01: "It Never Ends", tree02: "Emotional Support", //tree03: "Harmony", tree04: "Centerpiece", tree05: "Sonic Shock",
+			//tree10: "Prepping", tree11: "Safespot", //tree12: "Maneuver", tree13: "Stacking", tree14: "Air Resistance", tree15: "Air Support",
+			/*tree20: "Hamster Wheel", /*tree21: "Draconian Rage", tree22: "Long Range", tree23: "Aerial Noise", tree24: "Sound Boost", tree25: "Straight Up Evil"*/
+		},
+		weightkg: 7,
+	},
+	medicham: {
+		inherit: true,
+		color: "Brawlomancer",
+		baseStats: { hp: 60, atk: 100, def: 75, spa: 60, spd: 75, spe: 80 },
+		eggGroups: ["Fist of the Elements", "True Power", "Avatar"],
+		abilities: {
+			skill: "Flow State",
+			tree00: "Attuned", tree01: "Chakra Points", tree02: "Chi-Atsu", tree03: "Seventh Sense", tree04: "Fire, Wind and Sun", tree05: "Awakening",
+			tree10: "Combo Breaker", tree11: "Leg Up", tree12: "Hundred Blows", tree13: "Acu-Punch-Ture",// tree14: "Air Resistance", tree15: "Air Support",
+			tree20: "Channeling", /*tree21: "Draconian Rage", tree22: "Long Range", tree23: "Aerial Noise", tree24: "Sound Boost", tree25: "Straight Up Evil"*/
+		},
+		weightkg: 8,
 	},
 	floatzel: {
 		inherit: true,
@@ -105,7 +130,7 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 			skill: "Wormhole",
 			tree00: "Probing", tree01: "Space Modulator", tree02: "DNA Decompiler", tree03: "Loophole", tree04: "Nuclear Option", tree05: "Hyperspace Leap",
 			tree10: "Surveillance Drone", tree11: "Laser Proficency", tree12: "Pew Pew Pew", tree13: "Voidlight", tree14: "Tractor Beam", //tree15: "Air Support",
-			tree20: "Engine Coolant", tree21: "Binary Signal", tree22: "Servitor Drone", tree23: "Omnispex", tree24: "Cybernetics", tree25: "Servo Arm"
+			tree20: "Engine Coolant", tree21: "Binary Signal", tree22: "Servitor Drone", tree23: "Cold Steel", tree24: "Cybernetics", tree25: "Servo Arm"
 		},
 		weightkg: 6,
 	},

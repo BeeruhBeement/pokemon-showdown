@@ -356,6 +356,31 @@ export const Moves: { [k: string]: ModdedMoveData; } = {
 		desc: "Raises the user's chance for a critical hit by 50%. Fails if the user already has the effect. Baton Pass can be used to transfer this effect to an ally.",
 		shortDesc: "Raises the user's critical hit ratio by 50%.",
 	},
+	focuspunch: {
+		inherit: true,
+		beforeMoveCallback(pokemon) {
+			if (pokemon.volatiles['focuspunch']?.lostFocus) {
+				this.add('cant', pokemon, 'Focus Punch', 'Focus Punch');
+				return true;
+			}
+		},
+		condition: {
+			duration: 1,
+			onStart(pokemon) {
+				this.add('-singleturn', pokemon, 'move: Focus Punch');
+			},
+			onHit(pokemon, source, move) {
+				if (move.category !== 'Status') {
+					if (this.field.isTerrain('fightingterrain') && source.isGrounded()) return;
+					this.effectState.lostFocus = true;
+				}
+			},
+			onTryAddVolatile(status, pokemon) {
+				if (status.id === 'flinch') return null;
+			},
+		},
+		desc: "The user loses its focus and does nothing if it is hit by a damaging attack this turn before it can execute the move. The user does not lose focus if grounded in Fighting Terrain.",
+	},
 	glare: {
 		inherit: true,
 		status: 'ptr',
@@ -431,6 +456,20 @@ export const Moves: { [k: string]: ModdedMoveData; } = {
 		shortDesc: "30% chance to make the target flinch.",
 		pp: 2,
 	},
+	meditate: {
+		inherit: true,
+		onHit(target, source, move) {
+			if (!this.heal(Math.floor((target.maxhp - target.hp) / 6))) {
+				return this.NOT_FAIL;
+			}
+		},
+		boosts: {
+			atk: 15,
+		},
+		pp: 2,
+		desc: "Heals 1/6th of the user's missing HP and raises the user's Attack by 15%.",
+		shortDesc: "Heals 1/6th missing HP, +15% Atk.",
+	},
 	metalclaw: {
 		inherit: true,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, slicing: 1 },
@@ -497,6 +536,10 @@ export const Moves: { [k: string]: ModdedMoveData; } = {
 		inherit: true,
 		flags: { protect: 1, mirror: 1, metronome: 1, wind: 1 },
 		pp: 3,
+	},
+	poisonjab: {
+		inherit: true,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1, punch: 1 },
 	},
 	powdersnow: {
 		inherit: true,

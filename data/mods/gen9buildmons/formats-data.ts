@@ -1,80 +1,77 @@
 import { Pokedex as Base } from '../../pokedex';
 
 export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormatsDataTable = {
+	poliwrath: {
+		isNonstandard: null,
+		tier: "UU",
+	},
 	furret: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	noctowl: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	granbull: {
 		isNonstandard: null,
 		tier: "OU",
-		doublesTier: "DOU",
+	},
+	octillery: {
+		isNonstandard: null,
+		tier: "UU",
+	},
+	medicham: {
+		isNonstandard: null,
+		tier: "OU",
 	},
 	floatzel: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	weavile: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	crustle: {
 		isNonstandard: null,
 		tier: "OU",
-		doublesTier: "DOU",
 	},
 	vanilluxe: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	beheeyem: {
 		isNonstandard: null,
 		tier: "OU",
-		doublesTier: "DOU",
 	},
 	accelgor: {
 		isNonstandard: null,
 		tier: "OU",
-		doublesTier: "DOU",
 	},
 	durant: {
 		isNonstandard: null,
 		tier: "OU",
-		doublesTier: "DOU",
 	},
 	delphox: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	noivern: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	typenull: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 	thievul: {
 		isNonstandard: null,
 		tier: "OU",
-		doublesTier: "DOU",
 	},
 	perrserker: {
 		isNonstandard: null,
 		tier: "UU",
-		doublesTier: "DOU",
 	},
 };
 
