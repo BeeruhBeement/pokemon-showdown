@@ -866,4 +866,18 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		},
 		rating: 3.5,
 	},
+	watercompaction: {
+		inherit: true,
+		onTryHit(target, source, move) {
+			if (target !== source && move.type === 'Water') {
+				if (!this.boost({ def: 2 })) {
+					this.add('-immune', target, '[from] ability: Water Compaction');
+				}
+				return null;
+			}
+		},
+		onDamagingHit(damage, target, source, move) {},
+		desc: "This Pokemon is immune to Water-type moves and raises its Defense by 2 stages when hit by a Water-type move.",
+		shortDesc: "This Pokemon's Defense is raised 2 stages if hit by a Water move; Water immunity.",
+	},
 };
