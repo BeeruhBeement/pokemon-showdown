@@ -473,6 +473,8 @@ export interface RoomBattlePlayerOptions {
 	hidden?: boolean;
 	isAI?: boolean;
 	roguelikeTeamData?: AnyObject;
+	isBot?: boolean;
+	isAllowingBots?: boolean;
 }
 
 export interface RoomBattleOptions {
