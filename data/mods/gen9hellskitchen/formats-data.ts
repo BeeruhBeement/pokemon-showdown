@@ -284,7 +284,7 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		natDexTier: "OU",
 	},
 	ampharosmegaz: {
-		natDexTier: "OU",
+		natDexTier: "Uber",
 	},
 	sunfloramega: {
 		natDexTier: "OU",

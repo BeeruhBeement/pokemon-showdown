@@ -578,6 +578,7 @@ export function learnsetUpdate(dex: ModdedDex) {
 	// eevee
 	dex.modData("Learnsets", "eevee").learnset.disarmingvoice = ["9M"];
 	dex.modData("Learnsets", "eevee").learnset.extremeevoboost = ["9M"];
+	dex.modData("Learnsets", "eevee").learnset.playrough = ["9M"];
 
 	// ekans
 	dex.modData("Learnsets", "ekans").learnset.icefang = ["9M"];
@@ -601,6 +602,7 @@ export function learnsetUpdate(dex: ModdedDex) {
 	dex.modData("Learnsets", "emboar").learnset.machpunch = ["9M"];
 	dex.modData("Learnsets", "emboar").learnset.swordsdance = ["9M"];
 	dex.modData("Learnsets", "emboar").learnset.scorchingsands = ["9M"];
+	dex.modData("Learnsets", "emboar").learnset.slackoff = ["9M"];
 
 	// emolga
 	dex.modData("Learnsets", "emolga").learnset.razorwind = ["9M"];
@@ -1905,13 +1907,21 @@ export function learnsetUpdate(dex: ModdedDex) {
 	dex.modData("Learnsets", "raichualola").learnset.skullbash = ["9M"];
 	dex.modData("Learnsets", "raichualola").learnset.volttackle = ["9M"];
 
-	// ramnarok
-	dex.modData("Learnsets", "ramnarok").learnset.firepunch = ["9M"];
-	dex.modData("Learnsets", "ramnarok").learnset.iciclecrash = ["9M"];
-
 	// rayquaza
 	dex.modData("Learnsets", "rayquaza").learnset.dragonrush = ["9M"];
 	dex.modData("Learnsets", "rayquaza").learnset.whirlwind = ["9M"];
+
+	// regieleki
+	dex.modData("Learnsets", "regieleki").learnset.safeguard = ["9M"];
+
+	// regidrago
+	dex.modData("Learnsets", "regidrago").learnset.safeguard = ["9M"];
+
+	// registeel
+	dex.modData("Learnsets", "registeel").learnset.metalburst = ["9M"];
+
+	// regice
+	dex.modData("Learnsets", "regice").learnset.mirrorcoat = ["9M"];
 
 	// rookidee
 	dex.modData("Learnsets", "rookidee").learnset.featherdance = ["9M"];
@@ -2068,6 +2078,7 @@ export function learnsetUpdate(dex: ModdedDex) {
 	dex.modData("Learnsets", "seviper").learnset.dragonpulse = ["9M"];
 	dex.modData("Learnsets", "seviper").learnset.leer = ["9M"];
 	dex.modData("Learnsets", "seviper").learnset.scaleshot = ["9M"];
+	dex.modData("Learnsets", "seviper").learnset.powerwhip = ["9M"];
 
 	// shroodle
 	dex.modData("Learnsets", "shroodle").learnset.healblock = ["9M"];

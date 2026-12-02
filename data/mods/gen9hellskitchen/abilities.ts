@@ -356,16 +356,6 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		num: 0,
 		shortDesc: "Switches out after hitting with Aura Sphere.",
 	},
-	lunchrush: {
-		onModifyPriority(priority, pokemon, target, move) {
-			if (move?.type === 'Dragon' && pokemon.hp >= pokemon.maxhp / 2) return priority + 1;
-		},
-		flags: {},
-		name: "Lunch Rush",
-		rating: 2,
-		num: 0,
-		shortDesc: "+1 priority on Dragon-type moves when above 50% max HP.",
-	},
 	metalmorphosis: {
 		onTryMovePriority: -2,
 		onTryMove(pokemon, target, move) {
@@ -817,5 +807,63 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		name: "Sand Veil",
 		rating: 1.5,
 		num: 8,
+	},
+	stalwart: {
+		inherit: true,
+		onModifyMove(move) {
+			// most of the implementation is in Battle#getTarget
+			move.tracksTarget = move.target !== 'scripted';
+			move.flags.bypasssub = 1;
+		},
+		desc: "This Pokemon's moves ignore substitutes and cannot be redirected to a different target by any effect.",
+		shortDesc: "This Pokemon's moves ignore substitutes and cannot be redirected by any effect.",
+	},
+	toxicboost: {
+		inherit: true,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((attacker.status === 'psn' || attacker.status === 'tox') && move.category === 'Physical') {
+				return this.chainModify(2);
+			}
+		},
+		desc: "While this Pokemon is poisoned, the power of its physical attacks is multiplied by 2.",
+		shortDesc: "While this Pokemon is poisoned, its physical attacks have 2× power.",
+	},
+	flashfire: {
+		inherit: true,
+		onEnd(pokemon) {
+			if (!pokemon.species.isMega) {
+				pokemon.removeVolatile('flashfire');
+			}
+		},
+		condition: {
+			onModifyAtk(atk, attacker, defender, move) {
+				if (move.type === 'Fire' && (attacker.hasAbility('flashfire') || attacker.species.isMega)) {
+					this.debug('Flash Fire boost');
+					return this.chainModify(1.5);
+				}
+			},
+			onModifySpA(atk, attacker, defender, move) {
+				if (move.type === 'Fire' && (attacker.hasAbility('flashfire') || attacker.species.isMega)) {
+					this.debug('Flash Fire boost');
+					return this.chainModify(1.5);
+				}
+			},
+		},
+	},
+	transistor: {
+		inherit: true,
+		onModifyAtk(atk, attacker, defender, move) {
+			if (move.type === 'Electric') {
+				this.debug('Transistor boost');
+				return this.chainModify(1.5);
+			}
+		},
+		onModifySpA(atk, attacker, defender, move) {
+			if (move.type === 'Electric') {
+				this.debug('Transistor boost');
+				return this.chainModify(1.5);
+			}
+		},
+		rating: 3.5,
 	},
 };

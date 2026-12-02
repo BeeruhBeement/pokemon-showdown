@@ -137,7 +137,6 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	heatranmega: {
 		inherit: true,
-		abilities: {0: "Earth Eater"},
 	},
 	darkraimega: {
 		inherit: true,
@@ -169,15 +168,12 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	tatsugiricurlymega: {
 		inherit: true,
-		abilities: {0: "Lunch Rush"},
 	},
 	tatsugiridroopymega: {
 		inherit: true,
-		abilities: {0: "Lunch Rush"},
 	},
 	tatsugiristretchymega: {
 		inherit: true,
-		abilities: {0: "Lunch Rush"},
 	},
 	glimmoramega: {
 		inherit: true,

@@ -547,4 +547,28 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.debug(`BP: ${move.basePower}`);
 		},
 	},
+	screech: {
+		inherit: true,
+		accuracy: 100,
+	},
+	rockslide: {
+		inherit: true,
+		accuracy: 95,
+		secondary: {
+			chance: 20,
+			volatileStatus: 'flinch',
+		},
+	},
+	steelwing: {
+		inherit: true,
+		accuracy: 100,
+	},
+	metalsound: {
+		inherit: true,
+		accuracy: 100,
+	},
+	frostbreath: {
+		inherit: true,
+		accuracy: 100,
+	},
 };
