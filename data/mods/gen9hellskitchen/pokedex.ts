@@ -1219,4 +1219,8 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		abilities: { 0: "Overcoat", 1: "Speed Boost", H: "Filter" },
 	},
+	flareon: {
+		inherit: true,
+		abilities: { 0: "Flash Fire", H: "Toxic Boost" },
+	},
 };
