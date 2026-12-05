@@ -125,7 +125,7 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 			// Despite not being a secondary, Shield Dust / Covert Cloak block Poison Touch's effect
 			if (target.hasAbility('shielddust') || target.hasItem('covertcloak')) return;
 			if (move.flags.kicking) {
-				if (this.randomChance(3, 10)) {
+				if (this.randomChance(2, 10)) {
 					target.trySetStatus('brn', source);
 				}
 			}
@@ -879,5 +879,24 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		onDamagingHit(damage, target, source, move) {},
 		desc: "This Pokemon is immune to Water-type moves and raises its Defense by 2 stages when hit by a Water-type move.",
 		shortDesc: "This Pokemon's Defense is raised 2 stages if hit by a Water move; Water immunity.",
+	},
+	specialorder: {
+		inherit: true,
+		onStart(pokemon) {
+			if (pokemon.baseSpecies.baseSpecies !== 'Tatsugiri') return;
+			switch (pokemon.baseSpecies.forme) {
+			case 'Droopy':
+				this.boost({ spd: 1 }, pokemon, pokemon);
+				break;
+			case 'Stretchy':
+				this.boost({ spe: 1 }, pokemon, pokemon);
+				break;
+			default:
+				this.boost({ spa: 1 }, pokemon, pokemon);
+				break;
+			}
+		},
+		desc: "On switch-in, if this Pokemon is a Tatsugiri, its Special Attack is raised by 1 stage if it's in Curly form, its Special Defense is raised by 1 stage if it's in Droopy form, or its Speed is raised by 1 stage if it's in Stretchy form.",
+		shortDesc: "On switch-in, this Pokemon's SpA/SpD/Spe is raised by 1 stage based on form.",
 	},
 };

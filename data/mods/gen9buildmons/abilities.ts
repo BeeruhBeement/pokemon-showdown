@@ -412,6 +412,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	// tree 1
 	attuned: {
 		onUpdate(pokemon) {
+			if (!pokemon.isStarted) return;
 			this.add('-start', pokemon, `Attuned: ${pokemon.hpType}`, '[silent]');
 		},
 		onModifyDamage(damage, source, target, move) {
@@ -489,21 +490,60 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
         rating: 1,
     },
     seventhsense: {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (move.basePower < 70 || move.basePower > 79 || !target.hp) return;
+
+			const bonusMove = this.dex.getActiveMove('psychic');
+			bonusMove.basePower = 7;
+			bonusMove.category = move.category;
+
+			this.add('-activate', source, 'ability: Seventh Sense');
+			const bonusDamage = this.actions.getDamage(source, target, bonusMove);
+			if (typeof bonusDamage === 'number') {
+				this.damage(bonusDamage, target, source, bonusMove);
+			}
+		},
 		flags: {},
 		name: "Seventh Sense",
-		shortDesc: "Placeholder.",
+		desc: "Moves with 70-79 base power deal additional damage as a 7 base power Psychic-type move with the same category.",
+		shortDesc: "70-79 BP moves deal additional 7 BP Psychic-type damage using their category.",
 		rating: 1,
     },
-    firewindandsun: {
+    pressurepoint: {
+		onModifyDamage(damage, source, target, move) {
+			if (move.type === source.hpType && target.status) {
+				this.debug('Pressure Point boost');
+				return this.chainModify(1.2);
+			}
+		},
 		flags: {},
-		name: "Fire, Wind and Sun",
-		shortDesc: "Placeholder.",
+		name: "Pressure Point",
+		shortDesc: "Attuned moves deal 20% more damage to statused targets.",
 		rating: 1,
     },
     awakening: {
+		onUpdate(pokemon) {
+			if (!pokemon.isStarted) return;
+			if (pokemon.hasType(pokemon.hpType)) return false;
+			if (!pokemon.addType(pokemon.hpType)) return false;
+			this.add('-start', pokemon, 'typeadd', pokemon.hpType, '[from] ability: Awakening');
+		},
+		onModifyDamage(damage, source, target, move) {
+			if (move.type === source.hpType) {
+				this.debug('Awakening boost');
+				return this.chainModify(1.1);
+			}
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			if (this.dex.getEffectiveness(move.type, target.hpType) > 0) {
+				this.debug('Awakening neutralize');
+				return this.chainModify(0.75);
+			}
+		},
 		flags: {},
 		name: "Awakening",
-		shortDesc: "Placeholder.",
+		desc: "Attuned type is added to types, take 25% less super effective damage from weaknesses of attuned type, and do 10% more damage with moves of attuned type.",
+		shortDesc: "Attuned added to types, 25% less SE damage from weak of attuned, 10% more damage with attuned.",
 		rating: 1,
     },
 	// tree 2
@@ -516,6 +556,20 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 		name: "Combo Breaker",
 		shortDesc: "Switching moves grants a 15% damage boost.",
+		rating: 1,
+	},
+	followthrough: {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (move.flags.punch) {
+				this.boost({ accuracy: 1 }, source);
+			}
+			if (move.name.includes('Kick')) {
+				this.boost({ accuracy: -1, spe: 5 }, source);
+			}
+		},
+		flags: {},
+		name: "Leg Up",
+		shortDesc: 'Punch moves grant +1 Accuracy, "Kick" moves -1 acc and +5% Speed.',
 		rating: 1,
 	},
 	legup: {
@@ -536,7 +590,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (move.flags.punch) {
 				this.add('-end', source, `Hundred Blows: ${this.effectState.hundredBlows}`, '[silent]');
 				this.effectState.hundredBlows++;
-				this.add('-start', source, `Chakra: ${this.effectState.hundredBlows}`, '[silent]');
+				this.add('-start', source, `Hundred Blows: ${this.effectState.hundredBlows}`, '[silent]');
 			}
 		},
 		onModifyAtk(relayVar, source, target, move) {
@@ -549,16 +603,69 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		rating: 1,
 	},
     acupunchture: {
+		onSourceDamagingHit(damage, target, source, move) {
+			if (move.flags.punch) {
+				target.addVolatile('acupunchture', source, this.effect);
+			}
+		},
+		condition: {
+			onStart(target) {
+				this.effectState.acupunchture = 1;
+				this.add('-start', target, 'Acu-Punch-Ture: 1x', '[silent]');
+			},
+			onRestart(target) {
+				if (this.effectState.acupunchture >= 4) return;
+				this.add('-end', target, `Acu-Punch-Ture: ${this.effectState.acupunchture}x`, '[silent]');
+				this.effectState.acupunchture++;
+				this.add('-start', target, `Acu-Punch-Ture: ${this.effectState.acupunchture}x`, '[silent]');
+			},
+			onEffectiveness(typeMod, target, type, move) {
+				if (!target) return;
+				const totalTypeMod = target.getTypes().reduce(
+					(total, targetType) => total + this.dex.getEffectiveness(move, targetType), 0
+				);
+				if (totalTypeMod > 0) return;
+
+				if (this.effectState.lastMove !== move || this.effectState.lastHit !== move.hit) {
+					this.effectState.lastMove = move;
+					this.effectState.lastHit = move.hit;
+					this.effectState.procs = this.randomChance(5 * this.effectState.acupunchture, 100);
+				}
+				if (!this.effectState.procs) return;
+
+				target.removeVolatile('acupunchture');
+				return typeMod + 1 - totalTypeMod;
+			},
+			onEnd(target) {
+				this.add('-end', target, `Acu-Punch-Ture: ${this.effectState.acupunchture}x`, '[silent]');
+			},
+		},
 		flags: {},
 		name: "Acu-Punch-Ture",
-		shortDesc: "Placeholder.",
+		desc: "Punching moves add a stack of Acu-Punch-Ture to the target, up to 4. Each stack gives a 5% chance for an incoming move to be super effective and when this activates, all stacks are removed.",
+		shortDesc: "Punching moves add a stack to target (max 4), each stack gives 5% chance a hit is super effective.",
 		rating: 1,
     },
 	// tree 3
     channeling: {
+		onTerrainChange(target, source, sourceEffect) {
+			this.heal(Math.floor((target.maxhp - target.hp) / 6))
+		},
 		flags: {},
 		name: "Channeling",
-		shortDesc: "Placeholder.",
+		shortDesc: "On Terrain change heal 1/6th of missing HP.",
+		rating: 1,
+    },
+    onewithnature: {
+		onSourceModifyDamage(damage, source, target, move) {
+			if (this.field.terrain && target.isGrounded()) {
+				this.debug('One With Nature weaken');
+				return this.chainModify(0.9);
+			}
+		},
+		flags: {},
+		name: "One With Nature",
+		shortDesc: "Take 10% less damage while affected by a terrain.",
 		rating: 1,
     },
 
@@ -2014,6 +2121,116 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		flags: {},
 		name: "Wealth Beyond Measure",
 		shortDesc: "Doubles Money cap to 1000.",
+		rating: 1,
+	},
+
+	// houndstone
+	// skill
+	graveyardshift: {
+		flags: {},
+		name: "Graveyard Shift",
+		shortDesc: "Placeholder.",
+	},
+	// tree 1
+	loyalty: {
+		onAllyAfterMove(source, target, move) {
+			if (source.lastDamage <= 0 || move.category === 'Status' ||
+				!move.hitTargets?.some(target => !source.isAlly(target))) return;
+			this.add('-end', this.effectState.target, 'Loyalty', '[silent]');
+			const stacks = Math.min(10, (this.effectState.stacks || 0) + 1);
+			if (stacks === this.effectState.stacks) return;
+			this.effectState.stacks = stacks;
+			this.add('-start', this.effectState.target, `Loyalty: ${stacks}`, '[silent]');
+		},
+		onAllySwitchOut() {
+			if (!this.effectState.stacks) return;
+			this.effectState.stacks = 0;
+			this.add('-end', this.effectState.target, 'Loyalty', '[silent]');
+		},
+		onAllyFaint() {
+			if (!this.effectState.stacks) return;
+			this.effectState.stacks = 0;
+			this.add('-end', this.effectState.target, 'Loyalty', '[silent]');
+		},
+		onModifyDamage(damage, source, target, move) {
+			const stacks = this.effectState.stacks || 0;
+			if (source === this.effectState.target && stacks && target.getMoveHitData(move).crit) {
+				return this.chainModify(1 + 0.05 * stacks);
+			}
+		},
+		flags: {},
+		name: "Loyalty",
+		desc: "Each time an ally damages an enemy this Pokemon is granted 1 stack of Loyalty up to a maximum of 10. For each loyalty stack your critical hit damage is increased by 5%. Loyalty stacks are lost once the ally faints or switches out.",
+		shortDesc: "Gains up to 10 Loyalty when an ally damages a foe. Each stack boosts critical damage by 5%.",
+		rating: 1,
+	},
+	hebites: {
+		onStart() {
+			this.effectState.hitByFoeThisTurn = false;
+		},
+		onDamagingHit(damage, target, source) {
+			if (damage > 0 && !source.isAlly(target)) {
+				this.effectState.hitByFoeThisTurn = true;
+			}
+		},
+		onModifyCritRatio(critRatio, source) {
+			if (this.effectState.hitByFoeThisTurn) {
+				return critRatio + 30;
+			}
+		},
+		onResidual() {
+			this.effectState.hitByFoeThisTurn = false;
+		},
+		flags: {},
+		name: "He Bites",
+		shortDesc: "Gain +30% crit chance if hit by foe on that turn.",
+		rating: 1,
+	},
+	gravefiends: {
+		onAllyBasePowerPriority: 22,
+		onAllyBasePower(basePower, attacker, defender, move) {
+			if (attacker !== this.effectState.target) {
+				this.debug('Grave Fiends boost');
+				return this.chainModify([115, 100]);
+			}
+		},
+		flags: {},
+		name: "Grave Fiends",
+		shortDesc: "The user's and its allies' attacks have 15% more power.",
+		rating: 1,
+	},
+	// tree 2
+	closecall: {
+		onResidual(pokemon) {
+			this.heal((pokemon.maxhp - pokemon.hp) / 10);
+		},
+		flags: {},
+		name: "Close Call",
+		shortDesc: "Gain 1/10th missing HP regen on residual.",
+		rating: 1,
+	},
+	dyingbreath: {
+		onDamage(damage, target, source, effect) {
+            if (
+                ['cor'].includes(effect?.id) &&
+                target.statusState.source === this.effectState.dyingBreath
+            ) {
+                return damage * 2.5;
+            }
+		},
+		onAfterMoveSecondary(target, source, move) {
+			if (!source || source === target || !target.hp || !move.totalDamage) return;
+			const lastAttackedBy = target.getLastAttackedBy();
+			if (!lastAttackedBy) return;
+			const damage = move.multihit && !move.smartTarget ? move.totalDamage : lastAttackedBy.damage;
+			if (target.hp <= target.maxhp / 3 && target.hp + damage > target.maxhp / 3) {
+				source.trySetStatus('cor', target, this.effectState.dyingBreath);
+			}
+		},
+		flags: {},
+		name: "Dying Breath",
+		desc: "When this Pokemon's HP drops to 1/3 or less of its max HP, Corrosion is applied to the attacker. Corrosion applied by this effect deals 2.5x damage.",
+		shortDesc: "When hit by an attack that causes HP to drop below 1/3rd, apply Corrosion (2.5x).",
 		rating: 1,
 	},
 

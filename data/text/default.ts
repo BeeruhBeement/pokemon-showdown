@@ -401,6 +401,21 @@ export const DefaultText: { [id: IDEntry]: DefaultText } = {
 		damage: "  {POKEMON} kept going and crashed!",
 	},
 
+	// hell's kitchen custom
+	aridwasteland: {
+		weatherName: "Arid Wasteland",
+		start: "  A sandstorm kicked up!",
+		end: "  The sandstorm subsided.",
+		upkeep: "  (The sandstorm is raging.)",
+		damage: "  {POKEMON} is buffeted by the sandstorm!",
+	},
+	hyperboreanstorm: {
+		weatherName: "Hyperborean Storm",
+		start: "  It started to snow!",
+		end: "  The snow stopped.",
+		upkeep: "  (The snow is blowing about!)",
+	},
+
 	// mod effects
 	bld: {
 		start: "  [POKEMON] started bleeding!",

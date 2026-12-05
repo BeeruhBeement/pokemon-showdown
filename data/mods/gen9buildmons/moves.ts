@@ -380,6 +380,7 @@ export const Moves: { [k: string]: ModdedMoveData; } = {
 			},
 		},
 		desc: "The user loses its focus and does nothing if it is hit by a damaging attack this turn before it can execute the move. The user does not lose focus if grounded in Fighting Terrain.",
+		shortDesc: "Fail if user hit. Fighting Terrain: no focus loss.",
 	},
 	glare: {
 		inherit: true,

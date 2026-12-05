@@ -121,17 +121,21 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		onSwitchInPriority: 1,
 		onSwitchIn(pokemon) {
 			this.add('-start', pokemon, 'typechange', (pokemon.illusion || pokemon).getTypes(true).join('/'), '[silent]');
+			if (pokemon.addedType) this.add('-start', pokemon, 'typeadd', pokemon.addedType, '[silent]');
 		},
 		onDamagingHit(damage, target, source, move) {
 			if (target.hasAbility('illusion')) {
 				this.add('-start', target, 'typechange', (target.illusion || target).getTypes(true).join('/'), '[silent]');
+				if (target.addedType) this.add('-start', target, 'typeadd', target.addedType, '[silent]');
 			}
 		},
 		onAfterMega(pokemon) {
 			this.add('-start', pokemon, 'typechange', (pokemon.illusion || pokemon).getTypes(true).join('/'), '[silent]');
+			if (pokemon.addedType) this.add('-start', pokemon, 'typeadd', pokemon.addedType, '[silent]');
 		},
 		onUpdate(pokemon) {
 			this.add('-start', pokemon, 'typechange', (pokemon.illusion || pokemon).getTypes(true).join('/'), '[silent]');
+			if (pokemon.addedType) this.add('-start', pokemon, 'typeadd', pokemon.addedType, '[silent]');
 		},
 	},
 };

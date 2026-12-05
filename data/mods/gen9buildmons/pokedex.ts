@@ -65,13 +65,13 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 	medicham: {
 		inherit: true,
 		color: "Brawlomancer",
-		baseStats: { hp: 60, atk: 100, def: 75, spa: 60, spd: 75, spe: 80 },
+		baseStats: { hp: 60, atk: 84, def: 75, spa: 60, spd: 75, spe: 80 },
 		eggGroups: ["Fist of the Elements", "True Power", "Avatar"],
 		abilities: {
 			skill: "Flow State",
-			tree00: "Attuned", tree01: "Chakra Points", tree02: "Chi-Atsu", tree03: "Seventh Sense", tree04: "Fire, Wind and Sun", tree05: "Awakening",
-			tree10: "Combo Breaker", tree11: "Leg Up", tree12: "Hundred Blows", tree13: "Acu-Punch-Ture",// tree14: "Air Resistance", tree15: "Air Support",
-			tree20: "Channeling", /*tree21: "Draconian Rage", tree22: "Long Range", tree23: "Aerial Noise", tree24: "Sound Boost", tree25: "Straight Up Evil"*/
+			tree00: "Attuned", tree01: "Chakra Points", tree02: "Chi-Atsu", tree03: "Seventh Sense", tree04: "Pressure Point", tree05: "Awakening",
+			tree10: "Combo Breaker", tree11: "Follow Through", tree12: "Leg Up", tree13: "Hundred Blows", tree14: "Acu-Punch-Ture",// tree15: "Air Support",
+			tree20: "Channeling", tree21: "One With Nature",/* tree22: "Long Range", tree23: "Aerial Noise", tree24: "Sound Boost", tree25: "Straight Up Evil"*/
 		},
 		weightkg: 8,
 	},
@@ -214,6 +214,19 @@ export const Pokedex: { [k: string]: ModdedSpeciesData; } = {
 			skill: "Placeholder",
 			tree00: "Headbanging", tree01: "Death Metal",// tree02: "Emotional Support", //tree03: "Harmony", tree04: "Centerpiece", tree05: "Sonic Shock",
 			//tree10: "Prepping", tree11: "Safespot", //tree12: "Maneuver", tree13: "Stacking", tree14: "Air Resistance", tree15: "Air Support",
+			/*tree20: "Hamster Wheel", /*tree21: "Draconian Rage", tree22: "Long Range", tree23: "Aerial Noise", tree24: "Sound Boost", tree25: "Straight Up Evil"*/
+		},
+		weightkg: 6,
+	},
+	houndstone: {
+		inherit: true,
+		types: ["Ghost", "Rock"],
+		color: "123",
+		eggGroups: ["Grave Mistake", "Close Calls", "3"],
+		abilities: {
+			skill: "Graveyard Shift",
+			tree00: "Loyalty", tree01: "He Bites", tree02: "Grave Fiends", //tree03: "Harmony", tree04: "Centerpiece", tree05: "Sonic Shock",
+			tree10: "Close Call", tree11: "Dying Breath", //tree12: "Maneuver", tree13: "Stacking", tree14: "Air Resistance", tree15: "Air Support",
 			/*tree20: "Hamster Wheel", /*tree21: "Draconian Rage", tree22: "Long Range", tree23: "Aerial Noise", tree24: "Sound Boost", tree25: "Straight Up Evil"*/
 		},
 		weightkg: 6,

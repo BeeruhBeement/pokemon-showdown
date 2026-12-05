@@ -148,6 +148,7 @@ export const Conditions: import('../../../sim/dex-conditions').ModdedConditionDa
 		},
 		onResidualOrder: 9,
 		onResidual(pokemon) {
+			this.damage(pokemon.baseMaxhp / 20);
 			const chance = 4 - this.effectState.duration!;
 			if (this.randomChance(chance, 5)) {
 				pokemon.cureStatus();

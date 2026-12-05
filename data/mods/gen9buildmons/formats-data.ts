@@ -73,6 +73,10 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 		isNonstandard: null,
 		tier: "UU",
 	},
+	houndstone: {
+		isNonstandard: null,
+		tier: "OU",
+	},
 };
 
 for (const pokemon in Base) {

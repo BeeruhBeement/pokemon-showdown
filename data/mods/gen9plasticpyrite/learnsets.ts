@@ -527,6 +527,7 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			gigaimpact: ["9M"],
 			hiddenpower: ["9M"],
 			hyperbeam: ["9M"],
+			irondefense: ["9S0"],
 			knockoff: ["9T"],
 			lightscreen: ["9M"],
 			lightspeed: ["9M"],
@@ -551,7 +552,10 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			transform: ["9L1"],
 			trickroom: ["9M"],
 			workup: ["9M"]
-		}
+		},
+		eventData: [
+			{generation: 9, ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31}, moves: ["irondefense"]},
+		],
 	},
 	termini: {
 		learnset: {
@@ -7666,6 +7670,7 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			berryblaster: ["9M"],
 			bite: ["9L15"],
 			brutalswing: ["9M"],
+			bulletseed: ["9S0"],
 			calmmind: ["9M"],
 			dig: ["9M"],
 			dive: ["9M"],
@@ -7719,7 +7724,10 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			wildcharge: ["9M"],
 			workup: ["9M"],
 			xscissor: ["9M"]
-		}
+		},
+		eventData: [
+			{generation: 9, ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31}, moves: ["bulletseed"]},
+		],
 	},
 	felily: {
 		learnset: {
@@ -10879,6 +10887,7 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			highhorsepower: ["9T"],
 			hornleech: ["9L21"],
 			hyperbeam: ["9M"],
+			iciclecrash: ["9S0"],
 			ironhead: ["9L45"],
 			knockoff: ["9T"],
 			leer: ["9L1"],
@@ -10928,7 +10937,10 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			willowisp: ["9L29", "9M"],
 			workup: ["9M"],
 			zenheadbutt: ["9L35"]
-		}
+		},
+		eventData: [
+			{generation: 9, ivs: {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31}, moves: ["iciclecrash"]},
+		],
 	},
 	buckenwhip: {
 		learnset: {
@@ -12106,6 +12118,7 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			sleeppowder: ["9M"],
 			sleeptalk: ["9T"],
 			solarbeam: ["9M"],
+			solarflare: ["9S0"],
 			stomp: ["9L21"],
 			substitute: ["9T"],
 			sunnyday: ["9M"],
@@ -12115,7 +12128,10 @@ export const Learnsets: import("../../../sim/dex-species").ModdedLearnsetDataTab
 			trailblaze: ["9M"],
 			workup: ["9M"],
 			worryseed: ["9L5"]
-		}
+		},
+		eventData: [
+			{generation: 9, ivs: {hp: 31, atk: 0, def: 31, spa: 31, spd: 31, spe: 31}, moves: ["solarflare"], gender: "F"},
+		],
 	},
 	ploafer: {
 		learnset: {
