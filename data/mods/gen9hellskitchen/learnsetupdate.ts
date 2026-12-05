@@ -161,6 +161,7 @@ export function learnsetUpdate(dex: ModdedDex) {
 	dex.modData("Learnsets", "banette").learnset.zenheadbutt = ["9M"];
 	dex.modData("Learnsets", "banette").learnset.fakeout = ["9M"];
 	dex.modData("Learnsets", "banette").learnset.partingshot = ["9M"];
+	dex.modData("Learnsets", "banette").learnset.drainpunch = ["9M"];
 
 	// barbaracle
 	dex.modData("Learnsets", "barbaracle").learnset.bubblebeam = ["9M"];
