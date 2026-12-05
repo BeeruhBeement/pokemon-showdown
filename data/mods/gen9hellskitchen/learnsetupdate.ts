@@ -2787,4 +2787,6 @@ export function learnsetUpdate(dex: ModdedDex) {
 	dex.modData("Learnsets", "butterfree").learnset.dazzlinggleam = ["9M"];
 	dex.modData("Learnsets", "butterfree").learnset.moonblast = ["9M"];
 
+	dex.modData("Learnsets", "archeops").learnset.bravebird = ["9M"];
+
 }
