@@ -3,6 +3,7 @@ import { ModdedSpeciesData } from "../../../sim/dex-species";
 export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	clefablemega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	slowbromega: {
 		inherit: true,
@@ -10,60 +11,77 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	victreebelmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	starmiemega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	dragonitemega: {
 		inherit: true,
 		abilities: {0: "Drizzle"},
+		isNonstandard: "Modded",
 	},
 	meganiummega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	feraligatrmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	skarmorymega: {
 		inherit: true,
 		abilities: {0: "Good as Gold"},
+		isNonstandard: "Modded",
 	},
 	froslassmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	emboarmega: {
 		inherit: true,
 		abilities: {0: "Iron Fist"},
+		isNonstandard: "Modded",
 	},
 	excadrillmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	scolipedemega: {
 		inherit: true,
 		abilities: {0: "Searing Solvent"},
+		isNonstandard: "Modded",
 	},
 	scraftymega: {
 		inherit: true,
 		abilities: {0: "Criminal Mind"},
+		isNonstandard: "Modded",
 	},
 	eelektrossmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	chandeluremega: {
 		inherit: true,
 		abilities: {0: "No Guard"},
+		isNonstandard: "Modded",
 	},
 	chesnaughtmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	delphoxmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	greninjamega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	pyroarmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	floetteeternal: {
 		inherit: true,
@@ -71,92 +89,116 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	},
 	floettemega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	malamarmega: {
 		inherit: true,
 		abilities: {0: "Dimensional Twist"},
+		isNonstandard: "Modded",
 	},
 	barbaraclemega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	dragalgemega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	hawluchamega: {
 		inherit: true,
 		abilities: {0: "Stamina"},
+		isNonstandard: "Modded",
 	},
 	zygardemega: {
 		inherit: true,
 		abilities: {0: "Perfect Organism"},
+		isNonstandard: "Modded",
 	},
 	drampamega: {
 		inherit: true,
 		abilities: {0: "Eternal Youth"},
+		isNonstandard: "Modded",
 	},
 	falinksmega: {
 		inherit: true,
 		abilities: {0: "Megazord"},
+		isNonstandard: "Modded",
 	},
 	raichumegax: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	raichumegay: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	chimechomega: {
 		inherit: true,
 		abilities: {0: "Acierate"},
+		isNonstandard: "Modded",
 	},
 	lucariomegaz: {
 		inherit: true,
 		abilities: {0: "Aura Guard"},
+		isNonstandard: "Modded",
 	},
 	zeraoramega: {
 		inherit: true,
 		abilities: {0: "Speed Boost"},
+		isNonstandard: "Modded",
 	},
 	baxcaliburmega: {
 		inherit: true,
 		abilities: {0: "Thermal Exchange"},
+		isNonstandard: "Modded",
 	},
 	absolmegaz: {
 		inherit: true,
 		abilities: {0: "Sharpness"},
+		isNonstandard: "Modded",
 	},
 	staraptormega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	garchompmega: {
 		inherit: true,
 		abilities: {0: "Sharpness"},
+		isNonstandard: "Modded",
 	},
 	garchompmegaz: {
 		inherit: true,
 		abilities: {0: "Levitate"},
+		isNonstandard: "Modded",
 	},
 	heatranmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	darkraimega: {
 		inherit: true,
 		abilities: {0: "Dark Aura"},
+		isNonstandard: "Modded",
 	},
 	golurkmega: {
 		inherit: true,
 		abilities: {0: "Unseen Fist"},
+		isNonstandard: "Modded",
 	},
 	meowsticmmega: {
 		inherit: true,
 		abilities: {0: "Psychic Surge"},
+		isNonstandard: "Modded",
 	},
 	meowsticfmega: {
 		inherit: true,
 		abilities: {0: "Psychic Surge"},
+		isNonstandard: "Modded",
 	},
 	crabominablemega: {
 		inherit: true,
 		abilities: {0: "Fur Coat"},
+		isNonstandard: "Modded",
 	},
 	golisopodmega: {
 		inherit: true,
@@ -165,21 +207,27 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 	magearnamega: {
 		inherit: true,
 		abilities: {0: "Soul-Heart"},
+		isNonstandard: "Modded",
 	},
 	tatsugiricurlymega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	tatsugiridroopymega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	tatsugiristretchymega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	glimmoramega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	scovillainmega: {
 		inherit: true,
+		isNonstandard: "Modded",
 	},
 	gengarmega: {
 		inherit: true,
