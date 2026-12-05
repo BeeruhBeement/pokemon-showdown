@@ -2285,6 +2285,8 @@ export const Moves: import("../../../sim/dex-moves").ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Steel",
+		desc: "Power doubles if the user is burned, paralyzed, or poisoned. The physical damage halving effect from the user's burn is ignored.",
+		shortDesc: "Power doubles if user is burn/poison/paralyzed.",
 	},
 	spiritsap: {
 		num: 0,

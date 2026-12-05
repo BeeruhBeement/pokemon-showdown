@@ -355,7 +355,16 @@ export const FormatsData: import('../../../sim/dex-species').ModdedSpeciesFormat
 	arbolivamega: {
 		natDexTier: "OU",
 	},
-	squawkabillymega: {
+	squawkabillygreenmega: {
+		natDexTier: "OU",
+	},
+	squawkabillybluemega: {
+		natDexTier: "OU",
+	},
+	squawkabillyyellowmega: {
+		natDexTier: "OU",
+	},
+	squawkabillywhitemega: {
 		natDexTier: "OU",
 	},
 }

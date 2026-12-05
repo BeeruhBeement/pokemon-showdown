@@ -885,10 +885,10 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 		onStart(pokemon) {
 			if (pokemon.baseSpecies.baseSpecies !== 'Tatsugiri') return;
 			switch (pokemon.baseSpecies.forme) {
-			case 'Droopy':
+			case 'Droopy-Mega':
 				this.boost({ spd: 1 }, pokemon, pokemon);
 				break;
-			case 'Stretchy':
+			case 'Stretchy-Mega':
 				this.boost({ spe: 1 }, pokemon, pokemon);
 				break;
 			default:
@@ -896,7 +896,7 @@ export const Abilities: {[k: string]: ModdedAbilityData} = {
 				break;
 			}
 		},
-		desc: "On switch-in, if this Pokemon is a Tatsugiri, its Special Attack is raised by 1 stage if it's in Curly form, its Special Defense is raised by 1 stage if it's in Droopy form, or its Speed is raised by 1 stage if it's in Stretchy form.",
+		desc: "On switch-in, if this Pokemon is a Tatsugiri-Mega, its Special Attack is raised by 1 stage if it's in Curly form, its Special Defense is raised by 1 stage if it's in Droopy form, or its Speed is raised by 1 stage if it's in Stretchy form.",
 		shortDesc: "On switch-in, this Pokemon's SpA/SpD/Spe is raised by 1 stage based on form.",
 	},
 };

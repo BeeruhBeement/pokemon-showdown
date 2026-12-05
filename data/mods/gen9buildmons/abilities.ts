@@ -568,7 +568,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			}
 		},
 		flags: {},
-		name: "Leg Up",
+		name: "Follow Through",
 		shortDesc: 'Punch moves grant +1 Accuracy, "Kick" moves -1 acc and +5% Speed.',
 		rating: 1,
 	},

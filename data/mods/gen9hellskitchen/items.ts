@@ -799,7 +799,12 @@ export const Items: {[k: string]: ModdedItemData} = {
 	},
 	squawkabillite: {
 		name: "Squawkabillite",
-		megaStone: { "Squawkabilly": "Squawkabilly-Mega" },
+		megaStone: {
+			"Squawkabilly": "Squawkabilly-Mega",
+			"Squawkabilly-Blue": "Squawkabilly-Blue-Mega",
+			"Squawkabilly-White": "Squawkabilly-White-Mega",
+			"Squawkabilly-Yellow": "Squawkabilly-Yellow-Mega",
+		},
 		itemUser: ["Squawkabilly", "Squawkabilly-Blue", "Squawkabilly-White", "Squawkabilly-Yellow"],
 		onTakeItem(item, source) {
 			return !item.megaStone?.[source.baseSpecies.baseSpecies];

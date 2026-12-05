@@ -2385,6 +2385,21 @@ export function learnsetUpdate(dex: ModdedDex) {
 	dex.modData("Learnsets", "tatsugiri").learnset.waterfall = ["9M"];
 	dex.modData("Learnsets", "tatsugiri").learnset.orderup = ["9M"];
 	dex.modData("Learnsets", "tatsugiri").learnset.recover = ["9M"];
+	
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.ancientpower = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.calmmind = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.darkpulse = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.dragonrush = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.flipturn = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.icebeam = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.mimic = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.mudshot = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.razorwind = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.scald = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.tripleaxel = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.waterfall = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.orderup = ["9M"];
+	dex.modData("Learnsets", "tatsugiristretchy").learnset.recover = ["9M"];
 
 	// tepig
 	dex.modData("Learnsets", "tepig").learnset.flamewheel = ["9M"];
