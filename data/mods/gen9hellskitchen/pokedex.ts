@@ -1223,4 +1223,9 @@ export const Pokedex: {[k: string]: ModdedSpeciesData} = {
 		inherit: true,
 		abilities: { 0: "Flash Fire", H: "Toxic Boost" },
 	},
+	archeops: {
+		inherit: true,
+		abilities: {0: "Defeatist", 1: "Limber", H: "No Guard"},
+		baseStats: { hp: 75, atk: 140, def: 65, spa: 40, spd: 65, spe: 110 },
+	},
 };
